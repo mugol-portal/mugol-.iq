@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yılan ve Merdiven</title>
+<style>
+:root{--bg:#eef6e4;--fg:#23321f;--card:#fff;--ac:#2f9e44;--c1:#fff6d8;--c2:#f3e2a9;--line:#b79b52;--frame:#5c4a1f;--lad:#a0661f;color-scheme:light}
+[data-theme=okyanus]{--bg:#e3f2fb;--fg:#12304a;--card:#fff;--ac:#1c7ed6;--c1:#e8f7ff;--c2:#bfe3f7;--line:#7fb7d6;--frame:#0b4a7a;--lad:#b8893c}
+[data-theme=gece]{--bg:#14151f;--fg:#ecebf5;--card:#23253a;--ac:#9775fa;--c1:#2b2e47;--c2:#232640;--line:#3d4166;--frame:#6c5ce7;--lad:#d4a373;color-scheme:dark}
+[data-theme=seker]{--bg:#fff0f6;--fg:#4a2036;--card:#fff;--ac:#e64980;--c1:#ffe3ef;--c2:#ffd0e3;--line:#f3a6c4;--frame:#e64980;--lad:#c98a5e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;align-items:center;gap:10px;transition:background .3s}
+.w{width:100%;max-width:480px}
+h1{font-size:22px;margin:4px 0 0;text-align:center;letter-spacing:.3px}
+.themes{display:flex;justify-content:center;gap:8px}
+.themes button{background:var(--card);color:var(--fg);border:2px solid transparent;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600;box-shadow:0 1px 4px #0002}
+.themes button.on{border-color:var(--ac)}
+.players{display:flex;gap:8px}
+.pc{flex:1;background:var(--card);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px;border:2px solid transparent;box-shadow:0 1px 5px #0002;font-size:14px;transition:.2s}
+.pc.on{border-color:var(--ac);transform:translateY(-2px)}
+.pc i{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0004}
+.pc b{display:block}.pc small{opacity:.7}
+.panel{background:var(--card);border-radius:16px;padding:10px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px #0002}
+#dice{width:62px;height:62px;border-radius:14px;background:var(--bg);border:3px solid var(--ac);display:flex;align-items:center;justify-content:center;font-size:44px;line-height:1;flex:none}
+#dice.r{animation:sp .45s linear}
+@keyframes sp{to{transform:rotate(360deg) scale(1.1)}}
+#msg{flex:1;font-size:14px;line-height:1.35}
+#act{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;min-width:104px;box-shadow:0 3px 0 #0003}
+#act:disabled{opacity:.45}
+#board{position:relative;aspect-ratio:1;border:5px solid var(--frame);border-radius:14px;overflow:hidden;background:var(--line);box-shadow:0 6px 18px #0003}
+#grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);gap:1px}
+#grid div{font-size:clamp(8px,2.5vw,12px);font-weight:700;padding:2px 3px;opacity:.9}
+#grid .a{background:var(--c1)}#grid .b{background:var(--c2)}
+#grid .s,#grid .e{background:var(--ac);color:#fff;font-size:clamp(9px,2.8vw,14px)}
+#grid .h{outline:3px solid var(--ac);outline-offset:-3px;animation:pl .6s infinite alternate;z-index:1}
+@keyframes pl{to{background:#ffd43b;color:#432}}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.t{position:absolute;width:5.4%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px #0009;transform:translate(-50%,-50%);transition:left .2s,top .2s;z-index:3;background-image:radial-gradient(circle at 35% 30%,#fff8,#0000 60%)}
+.t.on{animation:gl 1s infinite alternate}
+@keyframes gl{to{box-shadow:0 0 0 6px #ffd43bcc,0 2px 6px #0009}}
+.opt{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px}
+select,.opt button{font-size:13px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.how{background:var(--card);border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.5;box-shadow:0 2px 8px #0002}
+.how h2{font-size:16px;margin:0 0 6px}.how ol{margin:0;padding-left:20px}.how li{margin:4px 0}
+#win{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9}
+#win.on{display:flex}
+#win div{background:var(--card);color:var(--fg);padding:26px 30px;border-radius:20px;text-align:center;font-size:20px;font-weight:700;display:flex;flex-direction:column;gap:14px;align-items:center}
+#win span{font-size:56px}
+#win button{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:16px;font-weight:700}
+</style></head><body>
+<h1>🐍 Yılan ve Merdiven 🪜</h1>
+<div class="themes w" id="themes"></div>
+<div class="players w" id="players"></div>
+<div class="panel w"><div id="dice">🎲</div><div id="msg"></div><button id="act">🎲 Zar At</button></div>
+<div id="board" class="w"><div id="grid"></div><svg id="svg" viewBox="0 0 100 100"></svg></div>
+<div class="opt w"><label>Mod: <select id="mode"><option value="1">Bilgisayara karşı</option><option value="0">2 kişilik</option></select></label><button id="reset">↻ Yeniden başla</button></div>
+<div class="how w"><h2>Nasıl oynanır?</h2><ol>
+<li>Amaç, taşını 1. kareden başlatıp <b>100. kareye</b> ilk ulaşan olmaktır.</li>
+<li>Sıra sendeyken <b>Zar At</b> düğmesine bas.</li>
+<li>Zar kaç gelirse o kadar adım ilerlemelisin. <b>İlerle</b> düğmesine ya da parlayan kareye dokun; taşın her dokunuşta bir kare gider.</li>
+<li>Merdivenin dibine gelirsen yukarı çıkarsın 🪜, yılanın başına gelirsen kuyruğuna inersin 🐍.</li>
+<li><b>6</b> atarsan bir kez daha oynarsın.</li>
+<li>100. kareye ulaştığın anda oyunu kazanırsın. Zarda fazla adım kalsa da önemli değil.</li>
+<li>Üstteki düğmelerle temayı değiştirebilirsin. Bilgisayar modunda mavi taşı bilgisayar oynar.</li></ol></div>
+<div id="win"><div><span>🏆</span><p id="wt" style="margin:0"></p><button id="again">Tekrar oyna</button></div></div>
+<script>
+const L={4:26,8:51,28:46,39:41,44:80,64:85,84:98,69:93,71:92,52:68};
+const S={99:78,81:63,96:65,94:48,90:49,66:47,57:19,43:21,36:14,11:9};
+const J={...L,...S},COL=['#e03131','#1c7ed6'],SN=['#2f9e44','#e8590c','#7048e8','#d6336c','#0c8599'];
+const $=id=>document.getElementById(id);
+const board=$('board'),grid=$('grid'),svg=$('svg'),dice=$('dice'),act=$('act'),msg=$('msg'),mode=$('mode');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function c(n){const r=Math.floor((n-1)/10);let k=(n-1)%10;if(r%2)k=9-k;return[(k+.5)*10,(9-r+.5)*10];}
+// themes
+const TH=[['orman','🌿 Orman'],['okyanus','🌊 Okyanus'],['gece','🌙 Gece'],['seker','🍬 Şeker']];
+function setTheme(t){document.documentElement.dataset.theme=t;[...$('themes').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));try{localStorage.setItem('ym-theme',t)}catch(e){}}
+TH.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.t=k;b.onclick=()=>setTheme(k);$('themes').appendChild(b);});
+let saved=null;try{saved=localStorage.getItem('ym-theme')}catch(e){}
+setTheme(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'gece':'orman'));
+// board
+for(let r=9;r>=0;r--)for(let k=0;k<10;k++){const n=r*10+(r%2?9-k:k)+1,d=document.createElement('div');
+ d.id='c'+n;d.textContent=n===1?'BAŞLA':n===100?'🏆100':n;d.className=n===1?'s':n===100?'e':((r+k)%2?'a':'b');grid.appendChild(d);}
+const NS='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+for(const f in L){const[x1,y1]=c(+f),[x2,y2]=c(L[f]),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len*1.4,ny=dx/len*1.4;
+ for(let d=2.5;d<len-1;d+=3)el('line',{x1:x1+dx*d/len-nx,y1:y1+dy*d/len-ny,x2:x1+dx*d/len+nx,y2:y1+dy*d/len+ny,style:'stroke:var(--lad)','stroke-width':.7,'stroke-linecap':'round'});
+ for(const s of[-1,1]){el('line',{x1:x1+nx*s,y1:y1+ny*s,x2:x2+nx*s,y2:y2+ny*s,stroke:'#0004','stroke-width':1.5,'stroke-linecap':'round'});
+ el('line',{x1:x1+nx*s,y1:y1+ny*s,x2:x2+nx*s,y2:y2+ny*s,style:'stroke:var(--lad)','stroke-width':1,'stroke-linecap':'round'});}}
+let q=0;
+for(const h in S){const[x1,y1]=c(+h),[x2,y2]=c(S[h]),dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,w=Math.max(2,Math.round(len/12)),P=[],col=SN[q++%5];
+ for(let t=0;t<=48;t++){const u=t/48,o=Math.sin(u*Math.PI*w)*2.4*(.55+u*.45);P.push((x1+dx*u+nx*o).toFixed(2)+','+(y1+dy*u+ny*o).toFixed(2));}
+ const pts=P.join(' '),o={points:pts,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'};
+ el('polyline',{...o,stroke:'#0005','stroke-width':2.9});el('polyline',{...o,stroke:col,'stroke-width':2.2});
+ el('polyline',{...o,stroke:'#fff6','stroke-width':.9,'stroke-dasharray':'.9 1.5'});
+ const[ex,ey]=P[0].split(',').map(Number),ang=Math.atan2(dy,dx)*180/Math.PI;
+ el('line',{x1:ex-dx/len*2,y1:ey-dy/len*2,x2:ex-dx/len*3.6,y2:ey-dy/len*3.6,stroke:'#e03131','stroke-width':.4,'stroke-linecap':'round'});
+ el('ellipse',{cx:ex,cy:ey,rx:2.5,ry:2.1,fill:col,stroke:'#0005','stroke-width':.4,transform:`rotate(${ang+180} ${ex} ${ey})`});
+ for(const s of[-1,1]){el('circle',{cx:ex+nx*s*1,cy:ey+ny*s*1,r:.6,fill:'#fff'});el('circle',{cx:ex+nx*s*1,cy:ey+ny*s*1,r:.28,fill:'#000'});}}
+// players
+const st={pos:[1,1],turn:0,phase:'roll',pend:0,d:0};let gid=0;
+const cpu=p=>mode.value==='1'&&p===1;
+const nm=p=>mode.value==='1'?(p?'Bilgisayar':'Sen'):'Oyuncu '+(p+1);
+const toks=[];
+function build(){$('players').innerHTML='';toks.forEach(t=>t.remove());toks.length=0;
+ for(let p=0;p<2;p++){$('players').insertAdjacentHTML('beforeend',`<div class="pc" id="pc${p}"><i style="background:${COL[p]}"></i><div><b>${nm(p)}</b><small id="pp${p}">Kare 1</small></div></div>`);
+  const t=document.createElement('div');t.className='t';t.style.background=COL[p];t.onclick=()=>step();board.appendChild(t);toks.push(t);}}
+function place(p){const[x,y]=c(st.pos[p]),o=st.pos[0]===st.pos[1]?(p?1.3:-1.3):0;toks[p].style.left=x+o+'%';toks[p].style.top=y+o+'%';$('pp'+p).textContent='Kare '+st.pos[p];}
+function ui(text){
+ [0,1].forEach(p=>{$('pc'+p).classList.toggle('on',p===st.turn);toks[p].classList.toggle('on',p===st.turn&&st.phase!=='over');});
+ document.querySelectorAll('.h').forEach(e=>e.classList.remove('h'));
+ if(st.phase==='move'){const p=st.pos[st.turn],n=p<100?p+1:p-1;$('c'+n).classList.add('h');
+  act.textContent='👣 İlerle ('+st.pend+')';act.disabled=false;msg.textContent=text||nm(st.turn)+': '+st.pend+' adım ilerle.';}
+ else{act.textContent='🎲 Zar At';act.disabled=!(st.phase==='roll'&&!cpu(st.turn));msg.textContent=text||(st.phase==='roll'?(cpu(st.turn)?'Bilgisayar düşünüyor…':'Sıra sende, zarı at!'):'');}}
+function init(){gid++;build();st.pos=[1,1];st.turn=0;st.phase='roll';st.pend=0;$('win').classList.remove('on');dice.textContent='🎲';st.pos.forEach((_,p)=>place(p));ui();}
+async function roll(){
+ if(st.phase!=='roll')return;const g=gid,p=st.turn;st.phase='busy';act.disabled=true;
+ dice.classList.add('r');for(let k=0;k<6;k++){dice.textContent='⚀⚁⚂⚃⚄⚅'[Math.floor(Math.random()*6)];await sleep(70);if(g!==gid)return;}
+ dice.classList.remove('r');const d=1+Math.floor(Math.random()*6);dice.textContent='⚀⚁⚂⚃⚄⚅'[d-1];st.d=d;
+ if(cpu(p)){msg.textContent='Bilgisayar '+d+' attı.';for(let s=0;s<d;s++){await sleep(260);if(g!==gid)return;one(p);if(st.pos[p]===100)break;}await finish(p,d,g);}
+ else{st.pend=d;st.phase='move';ui();}}
+function one(p){if(st.pos[p]<100)st.pos[p]++;else st.pos[p]--;place(p);}
+function step(){if(st.phase!=='move')return;const p=st.turn;one(p);st.pend--;if(st.pos[p]===100)st.pend=0;
+ if(st.pend>0)ui();else{st.phase='busy';act.disabled=true;ui('');finish(p,st.d,gid);}}
+async function finish(p,d,g){
+ await sleep(250);if(g!==gid)return;
+ const to=J[st.pos[p]];
+ if(to){const up=to>st.pos[p];msg.textContent=(up?'Merdiven! 🪜 ':'Yılan! 🐍 ')+st.pos[p]+' → '+to;await sleep(700);if(g!==gid)return;st.pos[p]=to;place(p);await sleep(500);if(g!==gid)return;}
+ if(st.pos[p]===100){st.phase='over';ui('');$('wt').textContent=(cpu(p)?'Bilgisayar':nm(p))+' kazandı!';$('win').classList.add('on');return;}
+ if(d!==6)st.turn=1-st.turn;
+ st.phase='roll';ui(d===6?nm(p)+' 6 attı, tekrar oynuyor! 🎉':'');
+ if(cpu(st.turn)){await sleep(900);if(g!==gid)return;roll();}}
+act.onclick=()=>st.phase==='roll'?roll():step();
+grid.onclick=()=>step();
+$('reset').onclick=init;$('again').onclick=init;mode.onchange=init;
+init();
+</script></body></html>
