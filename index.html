@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0b0f1a" />
+<meta name="theme-color" content="#0f2a22" />
 <link rel="manifest" href="manifest.json" />
 <meta name="description" content="MuGöl IQ — Zihin açan bulmaca ve oyun koleksiyonu" />
 <title>MuGöl IQ · Zihin Oyunları</title>
@@ -13,285 +13,224 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1880946354382681" crossorigin="anonymous"></script>
 <style>
+  /* Masa yeşili üzerinde okey taşı gibi duran oyun kartları.
+     Kategori rengi = taşın rengi (mavi, kırmızı, siyah, sarı, yeşil). */
   :root{
-    --bg:#0b0f1a;
-    --bg-2:#0f1524;
-    --surface:rgba(255,255,255,0.04);
-    --surface-2:rgba(255,255,255,0.06);
-    --border:rgba(255,255,255,0.08);
-    --border-strong:rgba(255,255,255,0.16);
-    --text:#f2f5fb;
-    --muted:#8b93a7;
-    --faint:#5c6479;
-    --accent:#a78bfa;      /* violet */
-    --accent-2:#22d3ee;    /* cyan   */
-    --accent-3:#f472b6;    /* pink   */
-    --accent-4:#facc15;    /* gold   */
-    --grad-hero: radial-gradient(1200px 600px at 10% -10%, rgba(167,139,250,.35), transparent 60%),
-                 radial-gradient(900px 500px at 100% 0%, rgba(34,211,238,.28), transparent 55%),
-                 radial-gradient(700px 500px at 50% 100%, rgba(244,114,182,.22), transparent 60%);
-    --radius:22px;
-    --radius-sm:14px;
-    --shadow:0 20px 60px -20px rgba(0,0,0,.6), 0 8px 24px -12px rgba(0,0,0,.5);
+    --bg:#0f2a22;
+    --bg-2:#153629;
+    --surface:rgba(241,235,220,.06);
+    --surface-2:rgba(241,235,220,.11);
+    --border:rgba(241,235,220,.15);
+    --border-strong:rgba(241,235,220,.3);
+    --text:#f1ebdc;
+    --muted:#a9bdb0;
+    --faint:#8fa698;
+    --brass:#e2b04a;
+    --brass-edge:#a9802c;
+    --brass-ink:#2a1f05;
+    --accent:#e2b04a;
+    --accent-2:#2e8b6a;
+    --tile:#f5efe0;
+    --tile-edge:#cdc4aa;
+    --tile-ink:#1b2a24;
+    --tile-muted:#555f57;
+    --shadow:0 24px 50px -22px rgba(0,0,0,.6);
+    --display:'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
     --font:'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --serif:'Nunito', ui-sans-serif, system-ui, -apple-system, sans-serif;
   }
   html.light{
-    --bg:#f6f5f0;
-    --bg-2:#efece3;
-    --surface:rgba(15,20,35,0.04);
-    --surface-2:rgba(15,20,35,0.06);
-    --border:rgba(15,20,35,0.09);
-    --border-strong:rgba(15,20,35,0.18);
-    --text:#0d1220;
-    --muted:#4b5266;
-    --faint:#6b7286;
-    --grad-hero: radial-gradient(1000px 500px at 10% -10%, rgba(167,139,250,.28), transparent 60%),
-                 radial-gradient(800px 400px at 100% 0%, rgba(34,211,238,.22), transparent 55%),
-                 radial-gradient(600px 400px at 50% 110%, rgba(244,114,182,.18), transparent 60%);
-    --shadow:0 20px 50px -25px rgba(15,20,35,.25), 0 6px 20px -10px rgba(15,20,35,.12);
+    --bg:#e5ebdf;
+    --bg-2:#dbe4d3;
+    --surface:rgba(18,40,31,.05);
+    --surface-2:rgba(18,40,31,.09);
+    --border:rgba(18,40,31,.15);
+    --border-strong:rgba(18,40,31,.3);
+    --text:#12281f;
+    --muted:#42564b;
+    --faint:#566a5f;
+    --tile:#fffdf6;
+    --tile-edge:#d0c8b0;
+    --shadow:0 24px 40px -24px rgba(18,40,31,.35);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    font-family:var(--font);
-    background:var(--bg);
-    color:var(--text);
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-    letter-spacing:-0.01em;
-    overflow-x:hidden;
+    font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5;
   }
   body::before{
-    content:"";position:fixed;inset:0;z-index:-1;
-    background:var(--grad-hero), linear-gradient(180deg, var(--bg), var(--bg-2));
-    pointer-events:none;
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(1100px 650px at 50% -8%, var(--bg-2), var(--bg) 70%);
   }
   a{color:inherit;text-decoration:none}
-  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent;outline:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
+  :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 
-  /* Layout */
-  .wrap{max-width:1240px;margin:0 auto;padding:22px 22px 80px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 80px}
 
-  /* Header */
+  /* Üst çubuk */
   .nav{
     display:flex;align-items:center;justify-content:space-between;
-    padding:14px 18px;border-radius:999px;
-    background:color-mix(in oklab, var(--bg) 60%, transparent);
-    backdrop-filter:blur(18px) saturate(140%);
-    -webkit-backdrop-filter:blur(18px) saturate(140%);
-    border:1px solid var(--border);
-    position:sticky;top:14px;z-index:50;
+    position:sticky;top:0;z-index:50;margin:0 -22px;padding:12px 22px;
+    background:color-mix(in oklab, var(--bg) 90%, transparent);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
   }
   .brand{display:flex;align-items:center;gap:12px}
   .logo{
-    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-    background:conic-gradient(from 210deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
-    color:#0b0f1a;font-weight:700;box-shadow:0 6px 20px -6px var(--accent);overflow:hidden;
+    width:38px;height:38px;border-radius:10px;display:grid;place-items:center;overflow:hidden;
+    background:var(--tile);color:#d0432f;box-shadow:0 3px 0 var(--tile-edge);
   }
-  .logo img{width:100%;height:100%;object-fit:contain;border-radius:12px}
-  .brand h1{
-    margin:0;font-size:1.05rem;font-weight:600;letter-spacing:-0.02em;
-    display:flex;align-items:center;gap:6px;
-  }
-  .brand .iq{
-    font-family:var(--font);font-style:normal;font-weight:800;
-    background:linear-gradient(90deg, var(--accent), var(--accent-2));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    font-size:1.25rem;
-  }
+  .logo img{width:100%;height:100%;object-fit:contain}
+  .brand h1{margin:0;font-family:var(--display);font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
   .nav-actions{display:flex;gap:8px}
   .icon-btn{
-    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
-    background:var(--surface);border:1px solid var(--border);color:var(--text);
-    transition:.2s ease;outline:none;-webkit-tap-highlight-color:transparent;
+    width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+    background:var(--surface);border:1px solid var(--border);color:var(--text);transition:background .15s,border-color .15s;
   }
-  .icon-btn:hover{background:var(--surface-2);border-color:var(--border-strong);transform:translateY(-1px)}
-  .icon-btn:focus,.icon-btn:focus-visible{background:var(--surface-2);border-color:var(--border-strong);box-shadow:none}
-  .icon-btn:active{background:var(--surface-2)}
+  .icon-btn:hover{background:var(--surface-2);border-color:var(--border-strong)}
 
-  /* Hero */
-  .hero{
-    margin-top:36px;padding:44px 44px;border-radius:32px;position:relative;overflow:hidden;
-    border:1px solid var(--border);
-    background:
-      linear-gradient(135deg, rgba(167,139,250,.14), rgba(34,211,238,.10) 60%, transparent),
-      var(--surface);
-    box-shadow:var(--shadow);
-  }
-  .hero .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
-    padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);
-  }
-  .hero .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 12px var(--accent-2)}
-  .hero h2{
-    margin:20px 0 12px;font-size:clamp(2rem, 5vw, 3.6rem);line-height:1.02;letter-spacing:-0.035em;font-weight:500;
-    max-width:16ch;
-  }
-  .hero h2 em{font-family:var(--font);font-style:normal;font-weight:800;
-    background:linear-gradient(90deg,var(--accent-3),var(--accent-4));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .hero p{color:var(--muted);max-width:52ch;font-size:1.02rem;line-height:1.55;margin:0 0 26px}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  /* Butonlar */
   .btn{
-    display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;
-    font-weight:600;font-size:.95rem;transition:.2s ease;border:1px solid transparent;
+    display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;
+    font-weight:700;font-size:.95rem;border:1px solid transparent;transition:transform .12s,box-shadow .12s,background .15s;
   }
-  .btn-primary{background:var(--text);color:var(--bg)}
-  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 30px -12px rgba(0,0,0,.4)}
-  .btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
-  .btn-ghost:hover{background:var(--surface-2);border-color:var(--border-strong)}
-  .hero-orb{
-    position:absolute;right:-40px;bottom:-60px;width:340px;height:340px;border-radius:50%;
-    background:conic-gradient(from 90deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent-4), var(--accent));
-    filter:blur(60px);opacity:.35;pointer-events:none;
-  }
-  .hero-emoji{
-    position:absolute;right:56px;top:50%;transform:translateY(-50%);
-    font-size:9rem;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35));
-    animation:float 6s ease-in-out infinite;
-  }
-  @keyframes float{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 12px))}}
-  @media (max-width:720px){
-    .hero{padding:32px 24px}
-    .hero-emoji{display:none}
-  }
+  .btn-dark{background:var(--tile-ink);color:var(--tile);box-shadow:0 4px 0 #0b1511}
+  .btn-dark:hover{transform:translateY(-1px)}
+  .btn-dark:active{transform:translateY(3px);box-shadow:0 1px 0 #0b1511}
+  .btn-ghost{background:var(--surface);border-color:var(--border-strong);color:var(--text)}
+  .btn-ghost:hover{background:var(--surface-2)}
 
-  /* Toolbar */
-  .toolbar{
-    display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;align-items:center;
+  /* Giriş: solda başlık, sağda günün oyunu taşı */
+  .hero{
+    --rot:-2.5deg;
+    margin-top:48px;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;
   }
+  .hero h2{
+    margin:0 0 16px;font-family:var(--display);font-weight:800;
+    font-size:clamp(2.3rem,5.6vw,4.1rem);line-height:1.04;letter-spacing:-.025em;max-width:14ch;
+  }
+  .hero-copy p{color:var(--muted);max-width:44ch;font-size:1.06rem;line-height:1.6;margin:0 0 26px}
+  .daily{
+    --g1:#2f6fb3;
+    background:var(--tile);color:var(--tile-ink);border-radius:20px;padding:24px 26px 26px;
+    box-shadow:0 8px 0 var(--tile-edge), var(--shadow);
+    transform:rotate(var(--rot));animation:deal .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes deal{
+    from{opacity:0;transform:translateY(-48px) rotate(-10deg)}
+    to{opacity:1;transform:translateY(0) rotate(var(--rot))}
+  }
+  .daily .lbl{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700;color:var(--tile-muted)}
+  .daily .lbl::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--g1)}
+  .daily .big{font-size:4.6rem;line-height:1;margin:18px 0 12px}
+  .daily h3{margin:0 0 6px;font-family:var(--display);font-weight:800;font-size:1.75rem;letter-spacing:-.01em}
+  .daily .desc{margin:0 0 20px;color:var(--tile-muted);font-size:.95rem;line-height:1.5}
+
+  /* Araç çubuğu */
+  .toolbar{display:flex;gap:12px;margin-top:48px;flex-wrap:wrap;align-items:center}
   .search{
     flex:1;min-width:240px;display:flex;align-items:center;gap:10px;
-    padding:14px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--border);
-    transition:.2s;
+    padding:13px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--border-strong);
   }
-  .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in oklab, var(--accent) 20%, transparent)}
+  .search:focus-within{border-color:var(--brass);box-shadow:0 0 0 3px color-mix(in oklab, var(--brass) 30%, transparent)}
   .search i{color:var(--faint)}
-  .search input{
-    flex:1;background:transparent;border:none;outline:none;color:var(--text);
-    font-family:inherit;font-size:.98rem;font-weight:500;
-  }
+  .search input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:inherit;font-size:1rem;font-weight:500}
+  .search input::placeholder{color:var(--faint)}
   .surprise{
-    padding:14px 20px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-3));
-    color:#fff;font-weight:600;display:inline-flex;gap:10px;align-items:center;
-    box-shadow:0 12px 28px -14px var(--accent);transition:.2s;
+    padding:13px 20px;border-radius:12px;background:var(--brass);color:var(--brass-ink);
+    font-weight:800;display:inline-flex;gap:10px;align-items:center;box-shadow:0 4px 0 var(--brass-edge);
+    transition:transform .12s,box-shadow .12s;
   }
-  .surprise:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .surprise:hover{transform:translateY(-1px)}
+  .surprise:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brass-edge)}
 
-  /* Categories */
-  .cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  /* Kategoriler */
+  .cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
   .cat{
-    padding:9px 16px;border-radius:999px;font-size:.85rem;font-weight:500;
-    background:var(--surface);border:1px solid var(--border);color:var(--muted);
-    transition:.2s;letter-spacing:.02em;
+    display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;
+    font-size:.9rem;font-weight:600;background:var(--surface);border:1px solid var(--border);color:var(--muted);
+    transition:background .15s,color .15s,border-color .15s;
   }
   .cat:hover{color:var(--text);border-color:var(--border-strong)}
-  .cat.active{
-    background:var(--text);color:var(--bg);border-color:var(--text);
-  }
-  .cat .count{opacity:.55;margin-left:6px;font-size:.8em}
+  .cat .d{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--tile)}
+  .cat .count{opacity:.6;font-size:.85em;font-weight:500}
+  .cat.active{background:var(--tile);color:var(--tile-ink);border-color:var(--tile);box-shadow:0 3px 0 var(--tile-edge)}
 
-  /* Section title */
-  .section-head{
-    display:flex;align-items:baseline;justify-content:space-between;margin:44px 4px 18px;
-  }
-  .section-head h3{
-    margin:0;font-size:1.35rem;font-weight:500;letter-spacing:-0.02em;
-    display:flex;align-items:center;gap:10px;
-  }
-  .section-head h3 .accent{font-family:var(--font);font-style:normal;font-weight:800;color:var(--accent-2)}
-  .section-head .sub{color:var(--faint);font-size:.88rem}
+  /* Bölüm başlıkları */
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:40px 2px 16px}
+  .section-head h3{margin:0;font-family:var(--display);font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+  .section-head .sub{color:var(--faint);font-size:.9rem}
 
-  /* Recent row */
-  .recent-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+  /* Son oynananlar */
+  .recent-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
   .recent-row::-webkit-scrollbar{display:none}
   .recent-card{
-    flex:0 0 auto;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--border);
-    display:flex;align-items:center;gap:12px;min-width:180px;transition:.2s;cursor:pointer;
+    flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;min-width:170px;
+    border-radius:12px;background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:border-color .15s;
   }
-  .recent-card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
-  .recent-card .em{font-size:1.6rem}
-  .recent-card .nm{font-weight:600;font-size:.92rem}
+  .recent-card:hover{border-color:var(--border-strong)}
+  .recent-card .em{font-size:1.5rem}
+  .recent-card .nm{font-weight:700;font-size:.92rem}
 
-  /* Grid */
-  .grid{
-    display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:18px;
-  }
+  /* Oyun taşları */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));gap:20px}
   .card{
-    position:relative;border-radius:24px;padding:22px;
-    background:var(--surface);border:1.5px solid var(--border-strong);
-    transition:.25s cubic-bezier(.2,.7,.2,1);
-    overflow:hidden;cursor:pointer;isolation:isolate;
-    display:flex;flex-direction:column;gap:14px;min-height:210px;
+    --g1:#2f6fb3;
+    position:relative;display:flex;flex-direction:column;gap:10px;min-height:208px;padding:18px 18px 16px;
+    background:var(--tile);color:var(--tile-ink);border-radius:16px;cursor:pointer;
+    box-shadow:0 5px 0 var(--tile-edge), 0 14px 24px -14px rgba(0,0,0,.5);
+    transition:transform .15s ease, box-shadow .15s ease;
   }
-  .card::before{
-    content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;
-    background:linear-gradient(135deg, var(--g1,var(--accent)), transparent 60%);
-    -webkit-mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
-    -webkit-mask-composite:xor;mask-composite:exclude;
-    opacity:0;transition:opacity .3s;pointer-events:none;
-  }
-  .card::after{
-    content:"";position:absolute;inset:0;z-index:-1;
-    background:radial-gradient(300px 200px at var(--mx,20%) var(--my,0%), color-mix(in oklab, var(--g1,var(--accent)) 25%, transparent), transparent 70%);
-    opacity:0;transition:opacity .3s;
-  }
-  .card:hover{transform:translateY(-4px);border-color:var(--g1,var(--accent))}
-  .card:hover::before{opacity:1}
-  .card:hover::after{opacity:1}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--tile-edge), 0 20px 28px -14px rgba(0,0,0,.5)}
+  .card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--tile-edge)}
   .card .icon{
-    width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem;
-    background:linear-gradient(135deg, color-mix(in oklab, var(--g1,var(--accent)) 26%, transparent), color-mix(in oklab, var(--g1,var(--accent)) 8%, transparent));
-    border:1px solid color-mix(in oklab, var(--g1,var(--accent)) 30%, transparent);
+    width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:1.75rem;
+    background:color-mix(in oklab, var(--g1) 14%, var(--tile));
   }
-  .card h4{margin:0;font-size:1.15rem;font-weight:800;letter-spacing:-0.01em;color:var(--text)}
-  .card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5;flex:1}
+  .card h4{margin:4px 0 0;font-family:var(--display);font-size:1.22rem;font-weight:800;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--tile-muted);font-size:.9rem;line-height:1.5;flex:1}
   .card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
-  .tag{
-    font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
-    padding:5px 10px;border-radius:999px;border:1px solid var(--border);
-  }
+  .tag{display:inline-flex;align-items:center;gap:7px;font-size:.84rem;font-weight:700;color:var(--tile-muted)}
+  .tag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--g1)}
   .fav{
-    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-    background:var(--surface-2);border:1px solid var(--border);color:var(--faint);transition:.2s;
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    border:1.5px solid var(--tile-edge);color:var(--tile-muted);transition:color .15s,background .15s,border-color .15s;
   }
-  .fav:hover{color:var(--accent-3);border-color:var(--accent-3)}
-  .fav.active{color:var(--accent-3);background:color-mix(in oklab, var(--accent-3) 15%, transparent);border-color:transparent}
-  .new{
-    position:absolute;top:16px;right:16px;
-    font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
-    padding:5px 10px;border-radius:999px;
-    background:linear-gradient(135deg,var(--accent-4),#fb923c);color:#0b0f1a;
-  }
+  .fav:hover{color:#c9402c;border-color:#c9402c}
+  .fav.active{color:#c9402c;background:#f9ded7;border-color:transparent}
   .empty{
-    grid-column:1/-1;padding:60px 20px;text-align:center;color:var(--muted);
-    border:1px dashed var(--border);border-radius:24px;
+    grid-column:1/-1;padding:56px 20px;text-align:center;color:var(--muted);
+    border:1px dashed var(--border-strong);border-radius:16px;
   }
   .ad-slot{
-    grid-column:1/-1;border-radius:18px;overflow:hidden;
-    border:1px dashed var(--border-strong);background:var(--surface);
+    grid-column:1/-1;border-radius:14px;overflow:hidden;border:1px dashed var(--border-strong);background:var(--surface);
     min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    position:relative;
   }
-  .ad-slot::before{
-    content:'REKLAM';font-size:.62rem;font-weight:800;letter-spacing:1.2px;
-    color:var(--faint);margin-bottom:6px;
-  }
+  .ad-slot::before{content:'Reklam';font-size:.72rem;font-weight:600;color:var(--faint);margin-bottom:6px}
   .ad-slot ins.adsbygoogle{width:100%}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:36px;--rot:-1.5deg;margin-top:32px}
+    .daily{margin:0 6px 8px}
+  }
   @media (max-width:640px){
-    .grid{grid-template-columns:repeat(2, 1fr);gap:10px}
-    .card{padding:14px;min-height:170px;gap:10px;border-radius:18px}
-    .card .icon{width:44px;height:44px;font-size:1.4rem;border-radius:12px}
-    .card h4{font-size:.98rem;font-weight:800}
+    .grid{grid-template-columns:repeat(2, 1fr);gap:14px}
+    .card{padding:14px;min-height:178px;gap:8px;border-radius:14px}
+    .card .icon{width:44px;height:44px;font-size:1.45rem;border-radius:10px}
+    .card h4{font-size:1.02rem}
     .card p{font-size:.78rem;line-height:1.4}
-    .tag{font-size:.6rem;padding:4px 8px}
-    .fav{width:28px;height:28px}
+    .tag{font-size:.75rem}
+    .fav{width:32px;height:32px}
+    .toolbar{margin-top:36px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
   }
 
-  /* Footer */
-  footer{margin-top:60px;text-align:center;color:var(--faint);font-size:.85rem;line-height:1.8}
-  footer .divider{margin:20px auto;width:60px;height:1px;background:var(--border)}
+  /* Alt bilgi */
+  footer{margin-top:64px;text-align:center;color:var(--faint);font-size:.9rem;line-height:1.8}
+  footer .divider{margin:18px auto;width:60px;height:1px;background:var(--border)}
 
   /* Toast */
   .toast{
@@ -368,6 +307,40 @@
   .menu-item .mi-chev{color:var(--faint);font-size:.7rem}
   .menu-divider{height:1px;background:var(--border);margin:4px 0}
   .menu-foot{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);color:var(--faint);font-size:.75rem;text-align:center;flex-shrink:0}
+
+  /* ---- Nunito ayarları ve ek cila ---- */
+  ::selection{background:var(--brass);color:var(--brass-ink)}
+  .brand h1,.hero h2,.daily h3,.section-head h3,.card h4{font-weight:900}
+  .hero h2{letter-spacing:-.03em;line-height:1.06}
+  .card h4{letter-spacing:-.015em}
+  .btn,.surprise,.cat{font-weight:800}
+
+  /* Masa kumaşı dokusu */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0 2px, transparent 2px 6px);
+  }
+  html.light body::after{background:repeating-linear-gradient(45deg, rgba(18,40,31,.03) 0 2px, transparent 2px 6px)}
+
+  /* Taşların üstündeki renk tırnağı: kategoriyi gösterir */
+  .card::before,.daily::before{
+    content:"";position:absolute;left:18px;top:0;width:36px;height:7px;
+    border-radius:0 0 7px 7px;background:var(--g1);
+  }
+  .daily{position:relative}
+  .daily::before{left:26px;width:46px;height:9px;border-radius:0 0 9px 9px}
+  .daily .big{
+    display:grid;place-items:center;width:96px;height:96px;border-radius:20px;
+    font-size:3.6rem;margin:22px 0 16px;background:color-mix(in oklab, var(--g1) 14%, var(--tile));
+  }
+  .card .icon{background:color-mix(in oklab, var(--g1) 18%, var(--tile))}
+
+  @media (max-width:640px){
+    .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-22px;padding-right:22px}
+    .cats::-webkit-scrollbar{display:none}
+    .cat{flex:0 0 auto}
+    .card::before{left:14px;width:30px;height:6px}
+  }
 </style>
 </head>
 <body>
@@ -375,7 +348,7 @@
   <nav class="nav">
     <div class="brand">
       <div class="logo"><img src="logo.png" alt="MuGöl IQ Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><i class="fa-solid fa-brain" style="display:none"></i></div>
-      <h1>MuGöl <span class="iq">iq</span></h1>
+      <h1>MuGöl IQ</h1>
     </div>
     <div class="nav-actions">
       <button class="icon-btn" id="themeBtn" title="Tema" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i></button>
@@ -437,34 +410,44 @@
   </aside>
 
   <section class="hero">
-    <div class="hero-orb"></div>
-    <span class="eyebrow"><span class="dot"></span> Günün Oyunu</span>
-    <h2>Zihnini uyandır, <em>bugün bir adım</em> öteye taşı.</h2>
-    <p>Kelime, strateji, zeka ve eğlence… 26 özenle seçilmiş oyunla her gün yeni bir zihinsel egzersiz. İstediğin yerden başla.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" id="heroBtn" href="#">Bugünkü oyunu oyna <i class="fa-solid fa-arrow-right"></i></a>
-      <button class="btn btn-ghost" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Tümünü keşfet</button>
+    <div class="hero-copy">
+      <h2>Bir oyunla başla, zihnin ısınsın.</h2>
+      <p>Kelime, zeka ve strateji oyunları bir arada. <span id="gameTotal">27</span> oyunun hepsi tek dokunuşla açılır.</p>
+      <button class="btn btn-ghost" onclick="document.getElementById('toolbar').scrollIntoView({behavior:'smooth'})">Tüm oyunlara bak</button>
     </div>
-    <div class="hero-emoji" id="heroEmoji">🦉</div>
+    <article class="daily" id="daily">
+      <span class="lbl">Günün oyunu</span>
+      <div class="big" id="heroEmoji">🦉</div>
+      <h3 id="heroTitle"></h3>
+      <p class="desc" id="heroDesc"></p>
+      <a class="btn btn-dark" id="heroBtn" href="#"><i class="fa-solid fa-play"></i> Oyna</a>
+    </article>
   </section>
 
-  <div class="toolbar">
+  <div class="toolbar" id="toolbar">
     <div class="search">
       <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="text" id="q" placeholder="Oyun ara — Satranç, Kelime, 2048…" oninput="render()"/>
+      <input type="text" id="q" placeholder="Oyun ara: Satranç, Kelime, 2048…" aria-label="Oyun ara" oninput="render()"/>
     </div>
-    <button class="surprise" onclick="surprise()"><i class="fa-solid fa-shuffle"></i> Beni Şaşırt</button>
+    <button class="surprise" onclick="surprise()"><i class="fa-solid fa-shuffle"></i> Beni şaşırt</button>
+  </div>
+
+  <div class="cats" id="cats" role="group" aria-label="Kategoriler"></div>
+
+  <div id="recentSection" style="display:none">
+    <div class="section-head"><h3>Son oynadıkların</h3></div>
+    <div class="recent-row" id="recent"></div>
   </div>
 
   <div class="section-head">
-    <h3>Tüm <span class="accent">koleksiyon</span></h3>
+    <h3>Tüm oyunlar</h3>
     <span class="sub" id="countLabel"></span>
   </div>
 
   <div class="grid" id="grid"></div>
 
   <footer>
-    <div>Zihnini taze tutmaya devam et ✨</div>
+    <div>Zihnini taze tutmaya devam et.</div>
     <div class="divider"></div>
   </footer>
 </div>
@@ -508,7 +491,8 @@ const gamesDB = [
   { id:'bubble-shooter', title:'Bubble Shooter', cat:'ZEKA', icon:'🫧', color:'#22d3ee', url:'https://mugol-portal.github.io/bubble-shotter/', desc:'Aynı renkteki balonları nişan al ve patlat, tüm balonları temizleyerek puan topla.', isNew:true},
   { id:'kart-eslestirme', title:'Kart Eşleştirme', cat:'ZEKA', icon:'🃏', color:'#a78bfa', url:'kart-eslestirme.html', desc:'Kartları çevir, aynı çiftleri hafızanla bul ve en az hamlede hepsini eşleştir.', isNew:true},
   { id:'sudoku', title:'Sudoku', cat:'ZEKA', icon:'🔟', color:'#facc15', url:'sudoku.html', desc:'Rakamları satır, sütun ve kutularda tekrar etmeden yerleştirerek tabloyu tamamla.', isNew:true},
-  { id:'mugol-words', title:'MuGöl Words', cat:'KELİME', icon:'🔤', color:'#22d3ee', url:'https://mugol-portal.github.io/mugol-words/', desc:'Harflerden anlamlı kelimeler türet, kelime hazneni geliştirerek puanını yükselt.', isNew:true}
+  { id:'mugol-words', title:'MuGöl Words', cat:'KELİME', icon:'🔤', color:'#22d3ee', url:'https://mugol-portal.github.io/mugol-words/', desc:'Harflerden anlamlı kelimeler türet, kelime hazneni geliştirerek puanını yükselt.', isNew:true},
+  { id:'yilan-merdiven', title:'Yılan ve Merdiven', cat:'EĞLENCE', icon:'🐍', color:'#22d3ee', url:'yilan-merdiven.html', desc:'Zarı at, merdivenlerle yüksel, yılanlara dikkat et ve ilk önce 100\'e ulaş.', isNew:true}
 ];
 
 /* State */
@@ -516,6 +500,9 @@ let favorites = JSON.parse(localStorage.getItem('mugolFavs')||'[]');
 let recent = JSON.parse(localStorage.getItem('mugolRecent')||'[]');
 let cat = 'all';
 let favOnly = false;
+const CAT_COLORS = {'KELİME':'#2f6fb3','ZEKA':'#d0432f','STRATEJİ':'#26332d','EĞLENCE':'#e0a21b','GENEL KÜLTÜR':'#2e8b6a'};
+const catColor = c => CAT_COLORS[c] || '#2f6fb3';
+const catLabel = c => c==='all' ? 'Tümü' : c.charAt(0) + c.slice(1).toLocaleLowerCase('tr');
 
 /* Theme */
 function toggleTheme(){
@@ -523,7 +510,7 @@ function toggleTheme(){
   const isLight = html.classList.toggle('light');
   localStorage.setItem('mugolTheme', isLight?'light':'dark');
   document.getElementById('themeBtn').innerHTML = isLight?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';
-  document.querySelector('meta[name=theme-color]').setAttribute('content', isLight?'#f6f5f0':'#0b0f1a');
+  document.querySelector('meta[name=theme-color]').setAttribute('content', isLight?'#e5ebdf':'#0f2a22');
 }
 if(localStorage.getItem('mugolTheme')==='light'){
   document.documentElement.classList.add('light');
@@ -537,10 +524,11 @@ if(localStorage.getItem('mugolTheme')==='light'){
   const day = new Date().getDate();
   const g = gamesDB[day % gamesDB.length];
   document.getElementById('heroEmoji').textContent = g.icon;
-  const btn = document.getElementById('heroBtn');
-  btn.textContent = g.title + ' ';
-  const arrow = document.createElement('i'); arrow.className='fa-solid fa-arrow-right'; btn.appendChild(arrow);
-  btn.onclick = e=>{e.preventDefault();play(g.id,g.url);};
+  document.getElementById('heroTitle').textContent = g.title;
+  document.getElementById('heroDesc').textContent = g.desc;
+  document.getElementById('daily').style.setProperty('--g1', catColor(g.cat));
+  document.getElementById('gameTotal').textContent = gamesDB.length;
+  document.getElementById('heroBtn').onclick = e=>{e.preventDefault();play(g.id,g.url);};
 })();
 
 /* Categories */
@@ -550,8 +538,8 @@ function renderCats(){
   const cats = ['all', ...new Set(gamesDB.map(g=>g.cat))];
   el.innerHTML = cats.map(c=>{
     const n = c==='all' ? gamesDB.length : gamesDB.filter(g=>g.cat===c).length;
-    const label = c==='all' ? 'Tümü' : c;
-    return `<button class="cat ${cat===c?'active':''}" onclick="setCat('${c}')">${label}<span class="count">${n}</span></button>`;
+    const dot = c==='all' ? '' : `<span class="d" style="background:${catColor(c)}"></span>`;
+    return `<button class="cat ${cat===c?'active':''}" onclick="setCat('${c}')" aria-pressed="${cat===c}">${dot}${catLabel(c)}<span class="count">${n}</span></button>`;
   }).join('');
 }
 function setCat(c){cat=c;renderCats();render();}
@@ -662,19 +650,18 @@ function render(){
   document.getElementById('countLabel').textContent = list.length + ' oyun';
   const grid = document.getElementById('grid');
   if(!list.length){
-    grid.innerHTML = `<div class="empty"><i class="fa-solid fa-ghost" style="font-size:2rem;opacity:.4"></i><div style="margin-top:12px">Aradığın kriterlerle oyun bulunamadı.</div></div>`;
+    grid.innerHTML = `<div class="empty"><i class="fa-solid fa-ghost" style="font-size:2rem;opacity:.4"></i><div style="margin-top:12px">Bu aramayla oyun bulunamadı. Aramayı kısalt ya da başka bir kategori seç.</div></div>`;
     return;
   }
   grid.innerHTML = list.map((g,idx)=>{
     const isFav = favorites.includes(g.id);
-    const card = `<article class="card" style="--g1:${g.color}" onclick="play('${g.id}','${g.url}')">
-      ${g.isNew?'<span class="new">Yeni</span>':''}
+    const card = `<article class="card" style="--g1:${catColor(g.cat)}" tabindex="0" role="link" onclick="play('${g.id}','${g.url}')" onkeydown="if(event.key==='Enter')play('${g.id}','${g.url}')">
       <div class="icon">${g.icon}</div>
       <h4>${g.title}</h4>
       <p>${g.desc}</p>
       <div class="meta">
-        <span class="tag">${g.cat}</span>
-        <button class="fav ${isFav?'active':''}" onclick="toggleFav('${g.id}',event)" aria-label="Favori">
+        <span class="tag">${catLabel(g.cat)}</span>
+        <button class="fav ${isFav?'active':''}" onclick="toggleFav('${g.id}',event)" onkeydown="event.stopPropagation()" aria-label="Favorilere ekle" aria-pressed="${isFav}">
           <i class="fa-${isFav?'solid':'regular'} fa-heart"></i>
         </button>
       </div>
@@ -701,14 +688,6 @@ function render(){
     },2500);
   });
 
-  // Hover parallax on cards
-  grid.querySelectorAll('.card').forEach(c=>{
-    c.addEventListener('mousemove', e=>{
-      const r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
-      c.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
-    });
-  });
   renderRecent();
 }
 
