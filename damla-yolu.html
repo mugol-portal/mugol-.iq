@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Damla Yolu</title>
+<meta name="claude:search" content="Taşları kaydırarak su kanalını birleştirdiğin ve damlayı çiçeğe ulaştırdığın Türkçe bulmaca oyunu. Üç bölüm, geri alma ve yeniden başlatma var. Kayan yapboz ve boru bağlama türünde.">
+<style>
+:root{--bg:#dfeee9;--ink:#12343b;--board:#7c9a94;--stone:#f7f3e8;--groove:#b9c9c2;--water:#1593c4;--fix:#c9d8d2;--petal:#e8588a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e2429;--ink:#e2f2ee;--board:#1d4147;--stone:#356169;--groove:#1a393f;--water:#5fd0f5;--fix:#294a50;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e2429;--ink:#e2f2ee;--board:#1d4147;--stone:#356169;--groove:#1a393f;--water:#5fd0f5;--fix:#294a50;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px "Trebuchet MS",system-ui,sans-serif;text-align:center;user-select:none}
+main{max-width:420px;margin:auto;padding:16px}
+h1{font:700 34px Georgia,serif;margin:8px 0}
+p{min-height:40px;margin:8px 0}
+body{min-height:100vh;background:radial-gradient(circle at 15% 0,#f6c94533,transparent 45%),radial-gradient(circle at 90% 100%,#1593c444,transparent 55%),var(--bg)}
+svg{width:100%;box-sizing:border-box;padding:6px;touch-action:manipulation;background:var(--board);border:5px solid var(--ink);border-radius:28px;box-shadow:0 10px 0 #0003,0 22px 34px #0003}
+#info{display:inline-block;background:var(--stone);border-radius:30px;padding:7px 18px;font-weight:700;box-shadow:0 3px 0 #0002}
+.w{stroke-dasharray:14 7;animation:akis .7s linear infinite}@keyframes akis{to{stroke-dashoffset:-21}}
+.flower{transform-origin:50px 50px;transform:scale(.6);transition:transform .3s}.bloom{animation:ac 1.1s cubic-bezier(.3,1.5,.5,1) forwards}@keyframes ac{from{transform:scale(.6)}to{transform:scale(1.15) rotate(72deg)}}
+#win{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0009;z-index:5}#win[hidden]{display:none}
+.card{background:var(--bg);border:4px solid #f6c945;border-radius:28px;padding:24px;width:min(340px,86vw)}.card h2{font:700 27px Georgia,serif;margin:0}
+#stars{font-size:46px;color:#f6c945;letter-spacing:6px}#go{background:#f6c945;border-color:#f6c945;color:#12343b}
+.fall{position:fixed;top:-20px;width:14px;height:20px;border-radius:50% 0;background:var(--petal);z-index:6;pointer-events:none;animation:dus 2.4s ease-in forwards}@keyframes dus{to{transform:translateY(105vh) rotate(540deg)}}
+@media(min-width:700px){main{max-width:640px}h1{font-size:46px}button{font-size:19px;padding:15px 24px}#info,#msg{font-size:20px}}
+@media(min-width:800px) and (orientation:landscape){main{max-width:1040px;min-height:90vh;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto;gap:16px 40px;align-content:center;align-items:center}
+svg#b{grid-column:1;grid-row:1/3;width:min(100%,86vh);justify-self:center}header{grid-column:2;grid-row:1;align-self:end}nav{grid-column:2;grid-row:2;align-self:start;display:flex;flex-direction:column}}
+.t{transition:transform .16s;cursor:pointer}
+button{font:inherit;font-weight:700;margin:6px;padding:12px 18px;border:2px solid var(--ink);border-radius:30px;background:none;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.t{transition:none}.w,.bloom{animation:none}.bloom{transform:scale(1.15)}.fall{display:none}}
+.hint{animation:ip .7s ease-in-out infinite alternate}@keyframes ip{from{filter:none}to{filter:drop-shadow(0 0 10px #ffb300) brightness(1.25)}}
+@media(prefers-reduced-motion:reduce){.hint{animation:none;filter:drop-shadow(0 0 10px #ffb300)}}
+:root[data-tema=bahce]{--bg:#e3f1df;--ink:#17381f;--board:#6f9a6b;--stone:#fbf7e8;--groove:#bfd3b5;--water:#1593c4;--fix:#d3e2c8;--petal:#e8588a}
+:root[data-tema=gece]{--bg:#121633;--ink:#ecedff;--board:#252b5c;--stone:#3b4383;--groove:#1e2350;--water:#6ee7ff;--fix:#303770;--petal:#ff7ab6}
+:root[data-tema=gunbatimi]{--bg:#3a1c3f;--ink:#ffeede;--board:#6b2f55;--stone:#94476a;--groove:#4f2342;--water:#ffc857;--fix:#7a3a5e;--petal:#ff7a59}
+:root[data-tema=buz]{--bg:#eaf6ff;--ink:#10324f;--board:#86b4d6;--stone:#ffffff;--groove:#c3dcef;--water:#2375d8;--fix:#d5e9f8;--petal:#9b6ddf}
+#next{display:none}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+nav button{margin:0;padding:12px 4px;border:0;border-radius:18px;background:var(--stone);box-shadow:0 5px 0 #0004}
+nav button:active{transform:translateY(4px);box-shadow:0 1px 0 #0004}
+#tema{display:flex;justify-content:center;gap:14px;margin:4px 0 12px}
+#tema button{width:34px;height:34px;margin:0;padding:0;border:3px solid #fff8;box-shadow:0 2px 5px #0005}
+#tema button[aria-pressed=true]{border-color:#f6c945;transform:scale(1.2)}
+.card{position:relative;z-index:1;box-shadow:0 20px 50px #0008}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Damla Yolu</h1><div id="tema"><button data-t="bahce" aria-label="Bahçe teması" title="Bahçe" style="background:linear-gradient(135deg,#fbf7e8 50%,#1593c4 50%)"></button><button data-t="gece" aria-label="Gece teması" title="Gece" style="background:linear-gradient(135deg,#3b4383 50%,#6ee7ff 50%)"></button><button data-t="gunbatimi" aria-label="Gün batımı teması" title="Gün batımı" style="background:linear-gradient(135deg,#94476a 50%,#ffc857 50%)"></button><button data-t="buz" aria-label="Buz teması" title="Buz" style="background:linear-gradient(135deg,#ffffff 50%,#2375d8 50%)"></button></div>
+<div id="info"></div>
+<p id="msg" aria-live="polite"></p>
+</header>
+<svg id="b" aria-label="Oyun tahtası"></svg>
+<nav><button id="ip">💡 İpucu</button><button id="undo">↩️ Geri al</button><button id="re">🔄 Baştan</button><button id="next" hidden>Sonraki bölüm</button></nav>
+</main>
+<div id="win" hidden role="dialog" aria-modal="true" aria-labelledby="wt"><div class="card"><h2 id="wt"></h2><div id="stars"></div><p id="wm"></p><button id="go">Sonraki bölüm</button><button id="again">Tekrar oyna</button></div></div>
+<script>
+const D={U:[0,-1,'D'],R:[1,0,'L'],D:[0,1,'U'],L:[-1,0,'R']},E={U:[50,0],R:[100,50],D:[50,100],L:[0,50]};
+const svg=document.getElementById('b'),msg=document.getElementById('msg'),info=document.getElementById('info'),next=document.getElementById('next');
+let lv=0,N,cells,start,goal,els,hist,moves,done,first;
+try{lv=Math.max(0,parseInt(localStorage.getItem('damla'))||0)}catch(e){}
+const nb=i=>[i-N,i+N,i%N?i-1:-1,i%N<N-1?i+1:-1].filter(j=>j>=0&&j<N*N);
+function swap(a,b){[cells[a],cells[b]]=[cells[b],cells[a]]}
+let sol=[],firstSol=[];
+const key=()=>cells.map(c=>c?c.id:'-').join();
+// çözüme dönüş yolunu tut; aynı duruma gelinirse döngüyü kes
+function move(i,e){
+ const before=key();swap(i,e);const now=key(),n=sol.findIndex(x=>x.k===now);
+ if(n>=0)sol.length=n;else sol.push({p:e,k:before});
+}
+function path(){
+ let i=start,from='',p=[];
+ for(let k=0;k<N*N;k++){
+  const c=cells[i];
+  if(i===goal){p.push([i,from,'']);return{p,win:true}}
+  const out=[...c.o].find(d=>d!==from);p.push([i,from,out]);
+  const [dx,dy,back]=D[out],x=i%N+dx,y=(i/N|0)+dy,j=y*N+x;
+  if(x<0||y<0||x>=N||y>=N||!cells[j]||!cells[j].o.includes(back))break;
+  i=j;from=back;
+ }
+ return{p,win:false};
+}
+function load(){
+ N=lv<2?3:lv<6?4:5;
+ sol=[];
+ let seed=(lv+1)*7919%2147483647,prev=-1,k=0;const rnd=n=>(seed=seed*48271%2147483647)%n;
+ for(let i=0;i<5;i++)rnd(2);
+ // rastgele köşeden karşı köşeye, kendini kesmeyen bir kanal üret
+ start=[0,N-1][rnd(2)];goal=N*N-1-start;
+ let route;
+ do{route=[start];
+  while(route.at(-1)!==goal){const m=nb(route.at(-1)).filter(j=>!route.includes(j));if(!m.length)break;route.push(m[rnd(m.length)])}
+ }while(route.at(-1)!==goal||route.length<N*2-1||route.length>N*N-2);
+ const dir=(a,b)=>b===a-N?'U':b===a+N?'D':b===a+1?'R':'L';
+ cells=Array.from({length:N*N},(_,i)=>{const p=route.indexOf(i);
+  const o=p<0?['UD','LR','UR','RD','LD','UL',''][rnd(7)]:[route[p-1],route[p+1]].filter(j=>j!==undefined).map(j=>dir(i,j)).join('');
+  return{id:i,o,f:i===start||i===goal}});
+ const free=cells.map((c,i)=>i).filter(i=>!route.includes(i));cells[free[rnd(free.length)]]=null;
+ // çözülmüş halden geçerli hamlelerle karıştır: her bölüm çözülebilir
+ const count=Math.min(14+lv*8,240);
+ while(k<count||path().win){
+  const e=cells.indexOf(null),m=nb(e).filter(j=>j!==prev&&!(cells[j]&&cells[j].f));
+  if(!m.length){prev=-1;continue}
+  move(m[rnd(m.length)],e);prev=e;k++;
+ }
+ first=cells.slice();firstSol=sol.slice();hist=[];moves=0;done=false;build();
+}
+function shape(o){return o.length===2?`M${E[o[0]]}Q50,50 ${E[o[1]]}`:o?`M50,50L${E[o]}`:''}
+let winTimer;
+const win=document.getElementById('win'),$=id=>document.getElementById(id);
+function closeWin(){clearTimeout(winTimer);win.hidden=true}
+function showWin(){
+ const par=firstSol.length,n=moves<=par?3:moves<=par*1.6?2:1;
+ $('wt').textContent=`Bölüm ${lv+1} tamamlandı!`;$('stars').textContent='★'.repeat(n)+'☆'.repeat(3-n);
+ $('wm').textContent=`Çiçek açtı. ${moves} hamle yaptın, 3 yıldız sınırı ${par}.`;win.hidden=false;$('go').focus();
+ for(let i=0;i<30;i++){const f=document.createElement('i');f.className='fall';f.style.left=Math.random()*100+'vw';f.style.animationDelay=Math.random()+'s';f.onanimationend=()=>f.remove();win.appendChild(f)}
+}
+function build(){
+ closeWin();
+ svg.setAttribute('viewBox',`-6 -6 ${N*100+12} ${N*100+12}`);svg.innerHTML='';els={};
+ cells.forEach((c,i)=>{if(!c)return;
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g'),s=cells.indexOf(c)===start,t=i===goal;
+  g.setAttribute('class','t');
+  g.innerHTML=`<rect x="3" y="6" width="94" height="92" rx="20" fill="#0004"/><rect x="3" y="2" width="94" height="91" rx="20" fill="var(${c.f?'--fix':'--stone'})"/>
+  ${c.f?'<rect x="9" y="8" width="82" height="79" rx="15" fill="none" stroke="#f6c945" stroke-width="4"/>':'<circle cx="18" cy="18" r="4" fill="var(--groove)"/><circle cx="81" cy="76" r="6" fill="var(--groove)"/>'}
+  <path d="${shape(c.o)}" fill="none" stroke="var(--groove)" stroke-width="30"/><path class="w" d="${shape(c.o)}" fill="none" stroke="var(--water)" stroke-width="12" opacity="0"/>
+  ${s?'<path d="M50 22C62 40 72 50 72 61a22 22 0 0 1-44 0C28 50 38 40 50 22Z" fill="var(--water)"/>':''}
+  ${t?'<g class="flower">'+[0,72,144,216,288].map(a=>`<circle cx="50" cy="31" r="14" fill="var(--petal)" transform="rotate(${a} 50 50)"/>`).join('')+'<circle cx="50" cy="50" r="12" fill="#f6c945"/></g>':''}`;
+  g.onpointerdown=()=>tap(c);svg.appendChild(g);els[c.id]=g;
+ });
+ next.hidden=true;draw();
+ msg.textContent='Boşluğun yanındaki taşa dokun. Damladan çiçeğe kanal kur.';
+}
+function draw(){
+ svg.querySelectorAll('.hint').forEach(x=>x.classList.remove('hint'));
+ cells.forEach((c,i)=>{if(c){els[c.id].style.transform=`translate(${i%N*100}px,${(i/N|0)*100}px)`;els[c.id].querySelector('.w').setAttribute('opacity',0)}});
+ const r=path();r.p.forEach(([i])=>els[cells[i].id].querySelector('.w').setAttribute('opacity',1));
+ info.textContent=`Bölüm ${lv+1} · Hamle ${moves}`;
+ if(r.win){done=true;msg.textContent=`Çiçek sulandı! ${moves} hamlede bitirdin.`;next.hidden=false;next.textContent='Sonraki bölüm';els[cells[goal].id].querySelector('.flower').classList.add('bloom');chime();winTimer=setTimeout(showWin,1300)}
+}
+function tap(c){
+ if(done||c.f)return;
+ const i=cells.indexOf(c),e=cells.indexOf(null);
+ if(!nb(i).includes(e))return;
+ hist.push([cells.slice(),sol.slice()]);move(i,e);moves++;draw();
+}
+function chime(){try{const a=new AudioContext();[523,659,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.4)})}catch(e){}}
+document.getElementById('undo').onclick=()=>{if(done||!hist.length)return;[cells,sol]=hist.pop();moves--;draw()};
+document.getElementById('re').onclick=()=>{closeWin();els[cells.find(c=>c&&c.id===cells[goal].id).id].querySelector('.flower').classList.remove('bloom');cells=first.slice();sol=firstSol.slice();hist=[];moves=0;done=false;next.hidden=true;msg.textContent='Bölüm yeniden başladı.';draw()};
+next.onclick=()=>{lv++;try{localStorage.setItem('damla',lv)}catch(e){}load()};
+document.getElementById('ip').onclick=()=>{
+ if(done||!sol.length)return;
+ const g=els[cells[sol.at(-1).p].id];
+ [...g.children].forEach(x=>x.classList.contains('w')||x.classList.add('hint'));
+ msg.textContent='Parlayan taşa dokun.';
+};
+$('go').onclick=()=>next.onclick();
+$('again').onclick=()=>$('re').onclick();
+addEventListener('keydown',ev=>{
+ if(!win.hidden)return;
+ if(ev.key==='h'||ev.key==='H')$('ip').onclick();
+ if(ev.key==='z'||ev.key==='Z')$('undo').onclick();
+ const d={ArrowUp:'U',ArrowRight:'R',ArrowDown:'D',ArrowLeft:'L'}[ev.key];if(!d)return;
+ ev.preventDefault();
+ const e=cells.indexOf(null),x=e%N-D[d][0],y=(e/N|0)-D[d][1];
+ if(x>=0&&y>=0&&x<N&&y<N)tap(cells[y*N+x]);
+});
+function setTema(t){
+ document.documentElement.dataset.tema=t;
+ document.querySelectorAll('#tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ try{localStorage.setItem('damla-tema',t)}catch(e){}
+}
+document.querySelectorAll('#tema button').forEach(b=>b.onclick=()=>setTema(b.dataset.t));
+let tema='bahce';try{tema=localStorage.getItem('damla-tema')||tema}catch(e){}
+setTema(tema);
+load();
+</script>
+</body>
+</html>
