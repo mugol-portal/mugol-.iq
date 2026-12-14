@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0f2a22" />
+<meta name="theme-color" content="#0a1a3f" />
 <link rel="manifest" href="manifest.json" />
 <meta name="description" content="MuGöl IQ — Zihin açan bulmaca ve oyun koleksiyonu" />
 <title>MuGöl IQ · Zihin Oyunları</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1880946354382681" crossorigin="anonymous"></script>
 <style>
   /* Masa yeşili üzerinde okey taşı gibi duran oyun kartları.
@@ -79,7 +79,7 @@
   .brand{display:flex;align-items:center;gap:12px}
   .logo{
     width:38px;height:38px;border-radius:10px;display:grid;place-items:center;overflow:hidden;
-    background:var(--tile);color:#d0432f;box-shadow:0 3px 0 var(--tile-edge);
+    background:var(--tile);color:#0a1a3f;box-shadow:0 3px 0 var(--tile-edge);
   }
   .logo img{width:100%;height:100%;object-fit:contain}
   .brand h1{margin:0;font-family:var(--display);font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
@@ -341,6 +341,58 @@
     .cat{flex:0 0 auto}
     .card::before{left:14px;width:30px;height:6px}
   }
+
+  /* ===== Yeni tema: Gece Lunaparkı ===== */
+  :root{
+    --bg:#0a1a3f;--bg-2:#12306b;--surface:rgba(255,255,255,.07);--surface-2:rgba(255,255,255,.13);
+    --border:rgba(255,255,255,.13);--border-strong:rgba(255,255,255,.28);
+    --text:#ffffff;--muted:#c3dcf7;--faint:#93b4dd;
+    --brass:#7cc8ff;--brass-edge:#3f8fd0;--brass-ink:#06183a;--accent:#7cc8ff;--accent-2:#bfe3ff;
+    --tile:#fff;--tile-edge:#b9d4f0;--tile-ink:#0a1a3f;--tile-muted:#46608c;
+    --display:'Baloo 2','Nunito',system-ui,sans-serif;
+  }
+  html.light{
+    --bg:#f3f9ff;--bg-2:#d3e9ff;--surface:#fff;--surface-2:#e4f2ff;
+    --border:rgba(10,26,63,.12);--border-strong:rgba(10,26,63,.25);
+    --text:#0a1a3f;--muted:#2f4a78;--faint:#52709c;--tile-edge:#cfe4fa;
+  }
+  body::after,html.light body::after{display:none}
+  body::before{background:radial-gradient(900px 560px at 50% -5%,var(--bg-2),transparent 70%),var(--bg)}
+  .brand h1{font-size:1.5rem}
+  .logo{border-radius:14px;transform:rotate(-6deg)}
+  .icon-btn,.btn,.surprise,.search,.cat,.recent-card{border-radius:999px}
+  .hero h2,.section-head h3,.brand h1,.daily h3,.card h4{font-weight:800;letter-spacing:0}
+  .hero h2{line-height:1.08}
+  .daily,.card{--on:#fff;background:var(--g1);color:var(--on);border-radius:28px}
+  .daily{box-shadow:0 10px 0 color-mix(in srgb,var(--g1) 60%,#000),var(--shadow);text-align:center;padding:26px}
+  .daily::before,.card::before{display:none}
+  .daily .lbl{justify-content:center;color:var(--on)}
+  .daily .lbl::before{background:var(--on)}
+  .daily .big{margin:18px auto 12px;width:124px;height:124px;border-radius:50%;background:#fff;font-size:4.4rem}
+  .daily h3{font-size:2rem}
+  .daily .desc,.card p{color:var(--on)}
+  .daily .btn-dark{background:#fff;color:#0a1a3f;width:100%;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+  .card{box-shadow:0 7px 0 color-mix(in srgb,var(--g1) 60%,#000);align-items:center;text-align:center;overflow:hidden}
+  .card:hover{box-shadow:0 10px 0 color-mix(in srgb,var(--g1) 60%,#000)}
+  .card:active{box-shadow:0 3px 0 color-mix(in srgb,var(--g1) 60%,#000)}
+  .card .icon,.card:nth-child(n) .icon{width:76px;height:76px;border-radius:50%;background:#fff;font-size:2.4rem;box-shadow:inset 0 -5px 0 rgba(10,26,63,.1)}
+  .card h4{font-size:1.35rem;line-height:1.15}
+  .card .meta{width:100%}
+  .tag{color:var(--on)}
+  .tag::before{display:none}
+  .fav,.fav:hover{border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#1f4fbf}
+  .fav.active{background:#0a1a3f;color:#9fd6ff}
+  .daily[style*="#9fd6ff"],.card[style*="#9fd6ff"]{--on:#06183a}
+  .cat.active{background:var(--brass);color:var(--brass-ink);border-color:var(--brass);box-shadow:0 4px 0 var(--brass-edge)}
+  .recent-card{background:var(--surface);padding-left:16px}
+  .empty,.ad-slot{border-radius:24px}
+  @media (max-width:640px){
+    .card{padding:16px 10px 12px;border-radius:22px}
+    .card .icon,.card:nth-child(n) .icon{width:62px;height:62px;font-size:1.9rem;border-radius:50%}
+    .card h4{font-size:1.08rem}
+  }
+  @media (prefers-reduced-motion:reduce){.daily{transform:none}}
+  .toolbar{margin-top:20px}
 </style>
 </head>
 <body>
@@ -364,43 +416,38 @@
       <button class="icon-btn" onclick="closeMenu()" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
     </div>
     <div class="menu-list">
-    <button class="menu-item" style="--c:#f472b6" onclick="closeMenu();toggleFavOnly(true)">
+    <button class="menu-item" style="--c:#7cc8ff" onclick="closeMenu();toggleFavOnly(true)">
       <div class="mi-icon"><i class="fa-solid fa-heart"></i></div>
       <div class="mi-text"><div class="mi-title">Favoriler</div><div class="mi-sub" id="favCount">Beğendiğin oyunlar</div></div>
       <i class="fa-solid fa-chevron-right mi-chev"></i>
     </button>
-    <button class="menu-item" style="--c:#22d3ee" onclick="showStats()">
+    <button class="menu-item" style="--c:#7cc8ff" onclick="showStats()">
       <div class="mi-icon"><i class="fa-solid fa-chart-simple"></i></div>
       <div class="mi-text"><div class="mi-title">İstatistikler</div><div class="mi-sub">En çok oynadıkların</div></div>
       <i class="fa-solid fa-chevron-right mi-chev"></i>
     </button>
-    <button class="menu-item" style="--c:#facc15" onclick="showAchievements()">
+    <button class="menu-item" style="--c:#7cc8ff" onclick="showAchievements()">
       <div class="mi-icon"><i class="fa-solid fa-trophy"></i></div>
       <div class="mi-text"><div class="mi-title">Başarımlar</div><div class="mi-sub">Kazandığın rozetler</div></div>
       <i class="fa-solid fa-chevron-right mi-chev"></i>
     </button>
-    <button class="menu-item" style="--c:#a78bfa" onclick="toggleTheme();">
+    <button class="menu-item" style="--c:#7cc8ff" onclick="toggleTheme();">
       <div class="mi-icon"><i class="fa-solid fa-palette"></i></div>
       <div class="mi-text"><div class="mi-title">Tema Değiştir</div><div class="mi-sub">Açık / koyu mod</div></div>
       <i class="fa-solid fa-chevron-right mi-chev"></i>
     </button>
-    <button class="menu-item" style="--c:#38bdf8" onclick="installApp();closeMenu()">
+    <button class="menu-item" style="--c:#7cc8ff" onclick="installApp();closeMenu()">
       <div class="mi-icon"><i class="fa-solid fa-download"></i></div>
       <div class="mi-text"><div class="mi-title">Uygulamayı İndir</div><div class="mi-sub">Ana ekrana ekle</div></div>
       <i class="fa-solid fa-chevron-right mi-chev"></i>
     </button>
-    <a class="menu-item" style="--c:#facc15" href="https://mugol-portal.github.io/" target="_blank" rel="noopener">
+    <a class="menu-item" style="--c:#7cc8ff" href="https://mugol-portal.github.io/" target="_blank" rel="noopener">
       <div class="mi-icon"><i class="fa-solid fa-compass"></i></div>
       <div class="mi-text"><div class="mi-title">MuGöl Portal'a Git</div><div class="mi-sub">Tüm MuGöl uygulamaları</div></div>
       <i class="fa-solid fa-chevron-right mi-chev"></i>
     </a>
     <div class="menu-divider"></div>
-    <button class="menu-item" style="--c:#22d3ee" onclick="surprise();closeMenu()">
-      <div class="mi-icon"><i class="fa-solid fa-shuffle"></i></div>
-      <div class="mi-text"><div class="mi-title">Beni Şaşırt</div><div class="mi-sub">Rastgele oyun aç</div></div>
-      <i class="fa-solid fa-chevron-right mi-chev"></i>
-    </button>
-    <button class="menu-item" style="--c:#f472b6" onclick="resetData()">
+    <button class="menu-item" style="--c:#7cc8ff" onclick="resetData()">
       <div class="mi-icon"><i class="fa-solid fa-trash"></i></div>
       <div class="mi-text"><div class="mi-title">Verileri Sıfırla</div><div class="mi-sub">Favori ve geçmişi temizle</div></div>
       <i class="fa-solid fa-chevron-right mi-chev"></i>
@@ -409,27 +456,11 @@
     <div class="menu-foot">MuGöl IQ · v5.1</div>
   </aside>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <h2>Bir oyunla başla, zihnin ısınsın.</h2>
-      <p>Kelime, zeka ve strateji oyunları bir arada. <span id="gameTotal">31</span> oyunun hepsi tek dokunuşla açılır.</p>
-      <button class="btn btn-ghost" onclick="document.getElementById('toolbar').scrollIntoView({behavior:'smooth'})">Tüm oyunlara bak</button>
-    </div>
-    <article class="daily" id="daily">
-      <span class="lbl">Günün oyunu</span>
-      <div class="big" id="heroEmoji">🦉</div>
-      <h3 id="heroTitle"></h3>
-      <p class="desc" id="heroDesc"></p>
-      <a class="btn btn-dark" id="heroBtn" href="#"><i class="fa-solid fa-play"></i> Oyna</a>
-    </article>
-  </section>
-
   <div class="toolbar" id="toolbar">
     <div class="search">
       <i class="fa-solid fa-magnifying-glass"></i>
       <input type="text" id="q" placeholder="Oyun ara: Satranç, Kelime, 2048…" aria-label="Oyun ara" oninput="render()"/>
     </div>
-    <button class="surprise" onclick="surprise()"><i class="fa-solid fa-shuffle"></i> Beni şaşırt</button>
   </div>
 
   <div class="cats" id="cats" role="group" aria-label="Kategoriler"></div>
@@ -466,46 +497,51 @@
 
 <script>
 const gamesDB = [
-  { id:'kelime-ustadi', title:'Kelime Üstadı', cat:'KELİME', icon:'🦉', color:'#a78bfa', url:'https://mugol-portal.github.io/kelime-ustadi/', desc:'Kelime dağarcığını ve mantığını konuştur, gizli kelimeyi en az tahminde bul.'},
-  { id:'mugol-bilgin', title:'MuGöl Bilgin', cat:'GENEL KÜLTÜR', icon:'🧠', color:'#22d3ee', url:'https://mugol-portal.github.io/mugol-bilgin/', desc:'Farklı kategorilerde bilgi yarışması sorularını yanıtla, puanını yükselt.', isNew:true},
-  { id:'kelime-puzzle-avi', title:'Kelime Puzzle Avı', cat:'KELİME', icon:'🧩', color:'#f472b6', url:'kelime_puzzle.html', desc:'Harfleri doğru sırala, gizlenen kelimeleri bulmaca gibi çöz.', isNew:true},
-  { id:'adam-asmaca', title:'Karakteri Kurtar', cat:'KELİME', icon:'🎯', color:'#facc15', url:'adam-asmaca.html', desc:'Harfleri tek tek tahmin et, hata payını aşmadan kelimeyi kurtar.', isNew:true},
-  { id:'2048', title:'2048', cat:'ZEKA', icon:'🔢', color:'#facc15', url:'2048.html', desc:'Aynı sayılı karoları birleştir, 2048 sayısına ulaşmaya çalış.', isNew:true},
-  { id:'turk-damasi', title:'Türk Daması', cat:'STRATEJİ', icon:'⚫', color:'#22d3ee', url:'turk-damasi.html', desc:'Klasik Türk daması kurallarıyla rakibinin taşlarını temizle.', isNew:true},
-  { id:'satranc', title:'Satranç', cat:'STRATEJİ', icon:'♟️', color:'#a78bfa', url:'satranc.html', desc:'Klasik satranç oyununu oyna, stratejini kur ve şah mat yap.', isNew:true},
-  { id:'nexus-flow', title:'Nexus Flow', cat:'ZEKA', icon:'🌀', color:'#a78bfa', url:'nexus-flow.html', desc:'Bağlantı noktalarını birleştir, akışı kesintisiz tamamla.', isNew:true},
-  { id:'one-line-puzzle', title:'One Line Puzzle', cat:'ZEKA', icon:'✏️', color:'#f472b6', url:'fiil.html', desc:'Kalemi kaldırmadan tüm çizgileri tek seferde tamamla.', isNew:true},
-  { id:'isim-sehir', title:'İsim-Şehir', cat:'KELİME', icon:'🏙️', color:'#22d3ee', url:'https://mugol-portal.github.io/isim-.sehir/', desc:'Verilen harfle isim, şehir, hayvan ve daha fazlasını en hızlı sen yaz.', isNew:true},
-  { id:'block-legend', title:'Block Legend', cat:'ZEKA', icon:'🧱', color:'#facc15', url:'block-puzzle.html', desc:'Blokları doğru yerleştir, satırları ve sütunları temizleyerek puan topla.', isNew:true},
-  { id:'yapboz-oyunu', title:'Yapboz Oyunu', cat:'ZEKA', icon:'🖼️', color:'#f472b6', url:'yapboz-oyunu.html', desc:'Parçaları doğru yerlerine yerleştirerek resmi tamamla.', isNew:true},
-  { id:'sos', title:'SOS', cat:'STRATEJİ', icon:'❌', color:'#f472b6', url:'sos.html', desc:'Harfleri sırayla yerleştir, S-O-S dizilerini oluşturarak rakibini geç.', isNew:true},
-  { id:'mayin-tarlasi', title:'Mayın Tarlası', cat:'ZEKA', icon:'💣', color:'#facc15', url:'mayin-tarlasi.html', desc:'Mayınları tahmin et, güvenli kareleri açarak tahtayı temizle.', isNew:true},
-  { id:'tugla-kirici', title:'Tuğla Kırıcı', cat:'ZEKA', icon:'🧱', color:'#f472b6', url:'tugla-kirici.html', desc:'Topu sektir, tüm tuğlaları kırarak seviyeyi tamamla.', isNew:true},
-  { id:'kizma-birader', title:'Kızma Birader', cat:'STRATEJİ', icon:'🎲', color:'#22d3ee', url:'kizma-birader.html', desc:'Zar at, piyonlarını yuvaya ulaştır, rakiplerini eve gönderme.', isNew:true},
-  { id:'masa-hokeyi', title:'Masa Hokeyi', cat:'STRATEJİ', icon:'🏒', color:'#a78bfa', url:'masa-hokeyi.html', desc:'Pucku hızlı vuruşlarla rakip kaleye gönder, önce sen skor yap.', isNew:true},
-  { id:'mugol-gulmece', title:'MuGöl Gülmece', cat:'EĞLENCE', icon:'⭐', color:'#22d3ee', url:'https://mugol-portal.github.io/mugol.-gulmece/', desc:'Her gün yeni espriler ve bilmecelerle günü güldür.', isNew:true},
-  { id:'hanoi-kuleleri', title:'Hanoi Kuleleri', cat:'ZEKA', icon:'🗼', color:'#a78bfa', url:'hanoi-kuleleri.html', desc:'Diskleri sırayla taşı, en az hamlede tüm kuleyi diğer çubuğa aktar.', isNew:true},
-  { id:'enerji-toplari', title:'Enerji Topları', cat:'ZEKA', icon:'⚡', color:'#facc15', url:'enerji-toplari.html', desc:'Enerji toplarını doğru yönlere yönlendir, zincirleri tamamlayarak seviyeyi geç.', isNew:true},
-  { id:'sans-carki', title:'Şans Çarkı', cat:'EĞLENCE', icon:'🎡', color:'#f472b6', url:'cark.html', desc:'Seçeneklerini yaz, çarkı çevir, kararı şansa bırak. Sesli, konfetili ve eleme modlu.', isNew:true},
-  { id:'parca-birlestir', title:'Parça Birleştir', cat:'ZEKA', icon:'🔺', color:'#22d3ee', url:'parca-birlestir.html', desc:'Üçgen parçaları döndür ve sürükle, altıgen tahtayı boşluk bırakmadan doldur.', isNew:true},
-  { id:'bubble-shooter', title:'Bubble Shooter', cat:'ZEKA', icon:'🫧', color:'#22d3ee', url:'https://mugol-portal.github.io/bubble-shotter/', desc:'Aynı renkteki balonları nişan al ve patlat, tüm balonları temizleyerek puan topla.', isNew:true},
-  { id:'kart-eslestirme', title:'Kart Eşleştirme', cat:'ZEKA', icon:'🃏', color:'#a78bfa', url:'kart-eslestirme.html', desc:'Kartları çevir, aynı çiftleri hafızanla bul ve en az hamlede hepsini eşleştir.', isNew:true},
-  { id:'sudoku', title:'Sudoku', cat:'ZEKA', icon:'🔟', color:'#facc15', url:'sudoku.html', desc:'Rakamları satır, sütun ve kutularda tekrar etmeden yerleştirerek tabloyu tamamla.', isNew:true},
-  { id:'mugol-words', title:'MuGöl Words', cat:'KELİME', icon:'🔤', color:'#22d3ee', url:'https://mugol-portal.github.io/mugol-words/', desc:'Harflerden anlamlı kelimeler türet, kelime hazneni geliştirerek puanını yükselt.', isNew:true},
+  { id:'kelime-ustadi', title:'Kelime Üstadı', cat:'KELİME', icon:'🦉', color:'#7cc8ff', url:'https://mugol-portal.github.io/kelime-ustadi/', desc:'Kelime dağarcığını ve mantığını konuştur, gizli kelimeyi en az tahminde bul.'},
+  { id:'mugol-bilgin', title:'MuGöl Bilgin', cat:'GENEL KÜLTÜR', icon:'🧠', color:'#7cc8ff', url:'https://mugol-portal.github.io/mugol-bilgin/', desc:'Farklı kategorilerde bilgi yarışması sorularını yanıtla, puanını yükselt.', isNew:true},
+  { id:'kelime-puzzle-avi', title:'Kelime Puzzle Avı', cat:'KELİME', icon:'🧩', color:'#7cc8ff', url:'kelime_puzzle.html', desc:'Harfleri doğru sırala, gizlenen kelimeleri bulmaca gibi çöz.', isNew:true},
+  { id:'adam-asmaca', title:'Karakteri Kurtar', cat:'KELİME', icon:'🎯', color:'#7cc8ff', url:'adam-asmaca.html', desc:'Harfleri tek tek tahmin et, hata payını aşmadan kelimeyi kurtar.', isNew:true},
+  { id:'2048', title:'2048', cat:'ZEKA', icon:'🔢', color:'#7cc8ff', url:'2048.html', desc:'Aynı sayılı karoları birleştir, 2048 sayısına ulaşmaya çalış.', isNew:true},
+  { id:'turk-damasi', title:'Türk Daması', cat:'STRATEJİ', icon:'⚫', color:'#7cc8ff', url:'turk-damasi.html', desc:'Klasik Türk daması kurallarıyla rakibinin taşlarını temizle.', isNew:true},
+  { id:'satranc', title:'Satranç', cat:'STRATEJİ', icon:'♟️', color:'#7cc8ff', url:'satranc.html', desc:'Klasik satranç oyununu oyna, stratejini kur ve şah mat yap.', isNew:true},
+  { id:'nexus-flow', title:'Nexus Flow', cat:'ZEKA', icon:'🌀', color:'#7cc8ff', url:'nexus-flow.html', desc:'Bağlantı noktalarını birleştir, akışı kesintisiz tamamla.', isNew:true},
+  { id:'one-line-puzzle', title:'One Line Puzzle', cat:'ZEKA', icon:'✏️', color:'#7cc8ff', url:'fiil.html', desc:'Kalemi kaldırmadan tüm çizgileri tek seferde tamamla.', isNew:true},
+  { id:'isim-sehir', title:'İsim-Şehir', cat:'KELİME', icon:'🏙️', color:'#7cc8ff', url:'https://mugol-portal.github.io/isim-.sehir/', desc:'Verilen harfle isim, şehir, hayvan ve daha fazlasını en hızlı sen yaz.', isNew:true},
+  { id:'block-legend', title:'Block Legend', cat:'ZEKA', icon:'🧱', color:'#7cc8ff', url:'block-puzzle.html', desc:'Blokları doğru yerleştir, satırları ve sütunları temizleyerek puan topla.', isNew:true},
+  { id:'yapboz-oyunu', title:'Yapboz Oyunu', cat:'ZEKA', icon:'🖼️', color:'#7cc8ff', url:'yapboz-oyunu.html', desc:'Parçaları doğru yerlerine yerleştirerek resmi tamamla.', isNew:true},
+  { id:'sos', title:'SOS', cat:'STRATEJİ', icon:'❌', color:'#7cc8ff', url:'sos.html', desc:'Harfleri sırayla yerleştir, S-O-S dizilerini oluşturarak rakibini geç.', isNew:true},
+  { id:'mayin-tarlasi', title:'Mayın Tarlası', cat:'ZEKA', icon:'💣', color:'#7cc8ff', url:'mayin-tarlasi.html', desc:'Mayınları tahmin et, güvenli kareleri açarak tahtayı temizle.', isNew:true},
+  { id:'tugla-kirici', title:'Tuğla Kırıcı', cat:'ZEKA', icon:'🧱', color:'#7cc8ff', url:'tugla-kirici.html', desc:'Topu sektir, tüm tuğlaları kırarak seviyeyi tamamla.', isNew:true},
+  { id:'kizma-birader', title:'Kızma Birader', cat:'STRATEJİ', icon:'🎲', color:'#7cc8ff', url:'kizma-birader.html', desc:'Zar at, piyonlarını yuvaya ulaştır, rakiplerini eve gönderme.', isNew:true},
+  { id:'masa-hokeyi', title:'Masa Hokeyi', cat:'STRATEJİ', icon:'🏒', color:'#7cc8ff', url:'masa-hokeyi.html', desc:'Pucku hızlı vuruşlarla rakip kaleye gönder, önce sen skor yap.', isNew:true},
+  { id:'mugol-gulmece', title:'MuGöl Gülmece', cat:'EĞLENCE', icon:'⭐', color:'#7cc8ff', url:'https://mugol-portal.github.io/mugol.-gulmece/', desc:'Her gün yeni espriler ve bilmecelerle günü güldür.', isNew:true},
+  { id:'hanoi-kuleleri', title:'Hanoi Kuleleri', cat:'ZEKA', icon:'🗼', color:'#7cc8ff', url:'hanoi-kuleleri.html', desc:'Diskleri sırayla taşı, en az hamlede tüm kuleyi diğer çubuğa aktar.', isNew:true},
+  { id:'enerji-toplari', title:'Enerji Topları', cat:'ZEKA', icon:'⚡', color:'#7cc8ff', url:'enerji-toplari.html', desc:'Enerji toplarını doğru yönlere yönlendir, zincirleri tamamlayarak seviyeyi geç.', isNew:true},
+  { id:'sans-carki', title:'Şans Çarkı', cat:'EĞLENCE', icon:'🎡', color:'#7cc8ff', url:'cark.html', desc:'Seçeneklerini yaz, çarkı çevir, kararı şansa bırak. Sesli, konfetili ve eleme modlu.', isNew:true},
+  { id:'parca-birlestir', title:'Parça Birleştir', cat:'ZEKA', icon:'🔺', color:'#7cc8ff', url:'parca-birlestir.html', desc:'Üçgen parçaları döndür ve sürükle, altıgen tahtayı boşluk bırakmadan doldur.', isNew:true},
+  { id:'bubble-shooter', title:'Bubble Shooter', cat:'ZEKA', icon:'🫧', color:'#7cc8ff', url:'https://mugol-portal.github.io/bubble-shotter/', desc:'Aynı renkteki balonları nişan al ve patlat, tüm balonları temizleyerek puan topla.', isNew:true},
+  { id:'kart-eslestirme', title:'Kart Eşleştirme', cat:'ZEKA', icon:'🃏', color:'#7cc8ff', url:'kart-eslestirme.html', desc:'Kartları çevir, aynı çiftleri hafızanla bul ve en az hamlede hepsini eşleştir.', isNew:true},
+  { id:'sudoku', title:'Sudoku', cat:'ZEKA', icon:'🔟', color:'#7cc8ff', url:'sudoku.html', desc:'Rakamları satır, sütun ve kutularda tekrar etmeden yerleştirerek tabloyu tamamla.', isNew:true},
+  { id:'mugol-words', title:'MuGöl Words', cat:'KELİME', icon:'🔤', color:'#7cc8ff', url:'https://mugol-portal.github.io/mugol-words/', desc:'Harflerden anlamlı kelimeler türet, kelime hazneni geliştirerek puanını yükselt.', isNew:true},
   { id:'zar-oyunu', title:'Zar Oyunu', cat:'EĞLENCE', icon:'🎲', color:'#e0a21b', url:'zar-oyunu.html', desc:'1-3 zar at, serbest oyna ya da iki kişilik yarışta ilk 50 puana ulaş.', isNew:true},
-  { id:'yilan-merdiven', title:'Yılan ve Merdiven', cat:'EĞLENCE', icon:'🐍', color:'#22d3ee', url:'yilan-merdiven.html', desc:'Zarı at, merdivenlerle yüksel, yılanlara dikkat et ve ilk önce 100\'e ulaş.', isNew:true},
-  { id:'damla-yolu', title:'Damla Yolu', cat:'ZEKA', icon:'💧', color:'#22d3ee', url:'damla-yolu.html', desc:'Damlaya doğru yolu aç, engelleri aşarak hedefe ulaştır.', isNew:true},
-  { id:'surgu-bahcesi', title:'Sürgü Bahçesi', cat:'ZEKA', icon:'🌷', color:'#f472b6', url:'surgu-bahcesi.html', desc:'Parçaları kaydırarak doğru düzeni kur, bahçedeki bulmacayı çöz.', isNew:true},
-  { id:'yilan', title:'Yılan', cat:'EĞLENCE', icon:'🍏', color:'#2e8b6a', url:'yilan.html', desc:'Yılanı yönlendir, yemleri topladıkça uza, duvarlara ve kendine çarpma.', isNew:true}
+  { id:'yilan-merdiven', title:'Yılan ve Merdiven', cat:'EĞLENCE', icon:'🐍', color:'#7cc8ff', url:'yilan-merdiven.html', desc:'Zarı at, merdivenlerle yüksel, yılanlara dikkat et ve ilk önce 100\'e ulaş.', isNew:true},
+  { id:'damla-yolu', title:'Damla Yolu', cat:'ZEKA', icon:'💧', color:'#7cc8ff', url:'damla-yolu.html', desc:'Damlaya doğru yolu aç, engelleri aşarak hedefe ulaştır.', isNew:true},
+  { id:'surgu-bahcesi', title:'Sürgü Bahçesi', cat:'ZEKA', icon:'🌷', color:'#7cc8ff', url:'surgu-bahcesi.html', desc:'Parçaları kaydırarak doğru düzeni kur, bahçedeki bulmacayı çöz.', isNew:true},
+  { id:'yilan', title:'Yılan', cat:'EĞLENCE', icon:'🍏', color:'#2e8b6a', url:'yilan.html', desc:'Yılanı yönlendir, yemleri topladıkça uza, duvarlara ve kendine çarpma.', isNew:true},
+  { id:'flappy-bird', title:'Fener Uçuşu', cat:'EĞLENCE', icon:'🏮', color:'#9fd6ff', url:'flappy-bird.html', desc:'Dokunarak feneri uçur, kulelerin arasından geç.', isNew:true},
+  { id:'tetris', title:'Blok Yağmuru', cat:'EĞLENCE', icon:'🧱', color:'#9fd6ff', url:'tetris.html', desc:'Düşen blokları yerleştir, satırları temizle.', isNew:true},
+  { id:'fruit-ninja', title:'Şeker Biçme', cat:'EĞLENCE', icon:'🍭', color:'#9fd6ff', url:'fruit-ninja.html', desc:'Havadaki şekerleri kes, kaktüslerden uzak dur.', isNew:true},
+  { id:'stack-tower', title:'Kat Kat Kule', cat:'EĞLENCE', icon:'🏗️', color:'#9fd6ff', url:'stack-tower.html', desc:'Katları üst üste diz, en yüksek kuleyi kur.', isNew:true}
 ];
 
 /* State */
+const boxColor = g => `hsl(${Math.round((gamesDB.indexOf(g)*11%gamesDB.length)*360/gamesDB.length)} 65% ${gamesDB.indexOf(g)%2?30:39}%)`;
 let favorites = JSON.parse(localStorage.getItem('mugolFavs')||'[]');
 let recent = JSON.parse(localStorage.getItem('mugolRecent')||'[]');
 let cat = 'all';
 let favOnly = false;
-const CAT_COLORS = {'KELİME':'#2f6fb3','ZEKA':'#d0432f','STRATEJİ':'#26332d','EĞLENCE':'#e0a21b','GENEL KÜLTÜR':'#2e8b6a'};
-const catColor = c => CAT_COLORS[c] || '#2f6fb3';
+const CAT_COLORS = {'KELİME':'#1f4fbf','ZEKA':'#1d64c8','STRATEJİ':'#14407f','EĞLENCE':'#9fd6ff','GENEL KÜLTÜR':'#2a6fb0'};
+const catColor = c => CAT_COLORS[c] || '#1f4fbf';
 const catLabel = c => c==='all' ? 'Tümü' : c.charAt(0) + c.slice(1).toLocaleLowerCase('tr');
 
 /* Theme */
@@ -514,7 +550,7 @@ function toggleTheme(){
   const isLight = html.classList.toggle('light');
   localStorage.setItem('mugolTheme', isLight?'light':'dark');
   document.getElementById('themeBtn').innerHTML = isLight?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';
-  document.querySelector('meta[name=theme-color]').setAttribute('content', isLight?'#e5ebdf':'#0f2a22');
+  document.querySelector('meta[name=theme-color]').setAttribute('content', isLight?'#f3f9ff':'#0a1a3f');
 }
 if(localStorage.getItem('mugolTheme')==='light'){
   document.documentElement.classList.add('light');
@@ -523,17 +559,6 @@ if(localStorage.getItem('mugolTheme')==='light'){
   document.getElementById('themeBtn').innerHTML='<i class="fa-solid fa-sun"></i>';
 }
 
-/* Hero — pick a rotating featured game per day */
-(function(){
-  const day = new Date().getDate();
-  const g = gamesDB[day % gamesDB.length];
-  document.getElementById('heroEmoji').textContent = g.icon;
-  document.getElementById('heroTitle').textContent = g.title;
-  document.getElementById('heroDesc').textContent = g.desc;
-  document.getElementById('daily').style.setProperty('--g1', catColor(g.cat));
-  document.getElementById('gameTotal').textContent = gamesDB.length;
-  document.getElementById('heroBtn').onclick = e=>{e.preventDefault();play(g.id,g.url);};
-})();
 
 /* Categories */
 function renderCats(){
@@ -659,7 +684,7 @@ function render(){
   }
   grid.innerHTML = list.map((g,idx)=>{
     const isFav = favorites.includes(g.id);
-    const card = `<article class="card" style="--g1:${catColor(g.cat)}" tabindex="0" role="link" onclick="play('${g.id}','${g.url}')" onkeydown="if(event.key==='Enter')play('${g.id}','${g.url}')">
+    const card = `<article class="card" style="--g1:${boxColor(g)}" tabindex="0" role="link" onclick="play('${g.id}','${g.url}')" onkeydown="if(event.key==='Enter')play('${g.id}','${g.url}')">
       <div class="icon">${g.icon}</div>
       <h4>${g.title}</h4>
       <p>${g.desc}</p>
@@ -693,13 +718,6 @@ function render(){
   });
 
   renderRecent();
-}
-
-/* Surprise */
-function surprise(){
-  const g = gamesDB[Math.floor(Math.random()*gamesDB.length)];
-  toast(`🎲 ${g.title}`);
-  setTimeout(()=>play(g.id,g.url), 500);
 }
 
 /* Toast */
